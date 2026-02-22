@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+
+        <div class="screen active" id="startScreen" >
+            <div class="startMargin"> </div>    
+            <h1 class="startHeader">DoughFlow</h1>
+            <img src = "assets/cupcake.png" alt="DoughFlow Logo" style="width: 200px;">
+            <h2 style="font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; color: #585555;">Ready to bake a better budget?</h3>
+            <button onclick="goToScreen('incomeScreen')">🥄 Let's Go</button>
+        </div>
+        
+        
+        <div class="screen" id="incomeScreen">
+
+            <div class="startMargin"></div>
+            <!-- Heading -->
+            <h1 class="income-title">
+            How much dough do you have this month?
+            </h1>
+
+                <input class = "income-slider"
+                type="range"
+                id="incomeSlider"
+                min="0"
+                max="10000"
+                step="100"
+                value="0">
+
+                <p class="income-value">$<span class="income-value" id="incomeValue">0</span></p>
+            
+            
+
+            <img src="assets/bowl_low.png"    class="bowl-img active-bowl" id="bowl_low">
+            <img src="assets/bowl_medium.png" class="bowl-img" id="bowl_medium">
+            <img src="assets/bowl_large.png"  class="bowl-img" id="bowl_large">
+                
+
+            <!-- Continue Button -->
+            <div class="income-action">
+            <button onclick="goToScreen('expensePickScreen')">
+                Continue →
+            </button>
+
+        </div>
+
+        </div>
+        <div class="screen" id="expensePickScreen">
+            <div class="startMargin"></div>
+            <!-- Heading -->
+            <h1 class="expense-title" style="margin-bottom: -20px;">
+            Choose your monthly ingredients
+            </h1>
+
+            <!-- Ingredient Grid -->
+            <div class="ingredients-grid">
+
+            <label class="ingredient-card">
+                <input type="checkbox" value="Rent" class="ingredient-checkbox">
+                🍶 <span class="ingredient-name">Rent</span>
+            </label>
+
+            <label class="ingredient-card">
+                <input type="checkbox" value="Groceries" class="ingredient-checkbox">
+                🥚 <span class="ingredient-name">Groceries</span>
+            </label>
+
+            <label class="ingredient-card">
+                <input type="checkbox" value="Clothes" class="ingredient-checkbox">
+                ☕ <span class="ingredient-name">Clothes</span>
+            </label>
+
+            <label class="ingredient-card">
+                <input type="checkbox" value="Entertainment" class="ingredient-checkbox">
+                🌰 <span class="ingredient-name">Entertainment</span>
+            </label>
+
+            <label class="ingredient-card">
+                <input type="checkbox" value="Transport" class="ingredient-checkbox">
+                🍦 <span class="ingredient-name">Transport</span>
+            </label>
+
+            <label class="ingredient-card">
+                <input type="checkbox" value="Utilities" class="ingredient-checkbox">
+                🧈 <span class="ingredient-name">Utilities</span>
+            </label>
+
+            </div>
+
+            <!-- Continue Button -->
+            <div class="expense-action">
+            <button onclick="goToScreen('expenseAmountScreen')">
+                Continue →
+            </button>
+            </div>
+
+        </div>
+        <div class="screen" id="expenseAmountScreen">
+
+  <div class="expense-amount-container">
+
+    <div class="startMargin"></div>
+    <!-- Heading -->
+    <h1 class="expense-amount-title">
+      How much dough for each ingredient?
+    </h1>
+
+    <h2>🍶 Rent</h2>
+    <input class = "expense-slider"
+                type="range"
+                id="rentSlider"
+                min="0"
+                max="10000"
+                step="100"
+                value="0">
+    <h2>🥚 Groceries</h2>
+    <input class = "expense-slider"
+                type="range"
+                id="groceriesSlider"
+                min="0"
+                max="10000"
+                step="100"
+                value="0">
+    <h2>🧈 Utilities</h2>
+    <input class = "expense-slider"
+                type="range"
+                id="utilitiesSlider"
+                min="0"
+                max="10000"
+                step="100"
+                value="0">
+
+
+    <!-- Slider container (will be filled dynamically via JS) -->
+    <div id="expenseSlidersContainer">
+      <!-- JS will inject sliders here based on previous selections -->
+    </div>
+
+    <!-- Continue Button -->
+    <div class="expense-amount-action">
+      <button class="primary-btn navBtn" data-target="mixScreen">
+        Get Cooking! 🍳
+      </button>
+    </div>
+
+  </div>
+
+</div>
+        <div class="screen" id="resultScreen"></div>
+        <script src="script.js"></script>
+    </body>
+</html>

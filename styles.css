@@ -1,0 +1,97 @@
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  flex-direction: column; 
+  gap: 20px;
+}
+
+.startMargin {
+  height: 80px;
+}
+
+div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+h1 {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; color:darkred;
+}
+
+h2 {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; 
+    color: #585555;
+}
+
+button {
+    width:200px; 
+    border-radius: 20px; 
+    background-color: #fc9dad; 
+    border: 1px solid #cd7987; 
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; 
+    font-size: 20px;
+}
+
+.income-slider {
+  width: 300px;
+  margin-bottom: -10px;
+}
+
+.income-value {
+  font-size: 24px;
+  margin-bottom: -20px;
+}
+
+.bowl-img {
+  display: none;
+  width: 250px;
+  transition: opacity 0.5s ease;
+}
+
+.active-bowl {
+  display: block;
+}
+
+.ingredients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.ingredient-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  border: 2px solid #f5a0c2;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #ffe6f1;
+  text-align: center;
+}
+
+.ingredient-card:hover {
+  transform: scale(1.05);
+  border-color: #e887a6;
+}
+
+.ingredient-card input {
+  display: none; /* hide default checkbox */
+}
+
+.ingredient-card input:checked + .ingredient-name {
+  font-weight: bold;
+  color: #b0506a;
+}
+
